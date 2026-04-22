@@ -1,0 +1,22 @@
+{
+  "name": "curso_backend_nodejs_26132",
+  "version": "1.0.0",
+  "description": "Repo del curso de Backend/NodeJs Com. 26132",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcattani/Curso_Backend_NodeJs_26132.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mcattani/Curso_Backend_NodeJs_26132/issues"
+  },
+  "homepage": "https://github.com/mcattani/Curso_Backend_NodeJs_26132#readme"
+}
