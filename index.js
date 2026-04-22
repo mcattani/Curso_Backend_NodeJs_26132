@@ -12,7 +12,7 @@ class FakeStoreApi {
             const res = await fetch(`${this.baseURL}/products`);
             // Verificamos si la respuesta es correcta
             if (!res.ok) {
-                throw new Error(`Error al obtener productos: ${res.status} ${res.statusText}`);
+                throw new Error(`Error al obtener productos - ${res.status} ${res.statusText}`);
             }
             // Convertimos la respuesta a formato JSON
             const data = await res.json();
@@ -31,7 +31,7 @@ class FakeStoreApi {
                 console.log("------------------------");
             });
         } catch (error) {
-            console.log(`Se ha producido un error al obtener productos: ${error}`);
+            console.error(`Se ha producido un error al obtener productos - ${error}`);
         }
     }
 
@@ -42,7 +42,7 @@ class FakeStoreApi {
             const res = await fetch(`${this.baseURL}/products/${id}`);
             //console.log(`${this.baseURL}products/${id}`);
             if (!res.ok) {
-                throw new Error(`Error al obtener producto con ID ${id}: ${res.status} ${res.statusText}`);
+                throw new Error(`Error al obtener producto con ID ${id} - ${res.status} ${res.statusText}`);
             }
             const data = await res.json();
             console.log("ID: ", data.id);
@@ -54,7 +54,7 @@ class FakeStoreApi {
             console.log("Rating: ", data.rating);
             console.log("------------------------");
         } catch (error) {
-            console.log(`Se ha producido un error al obtener producto con ID ${id}: ${error}`);
+            console.error(`Se ha producido un error al obtener producto con ID ${id} - ${error}`);
         }
     }
 
@@ -69,13 +69,13 @@ class FakeStoreApi {
                 body: JSON.stringify(nuevoProducto)
             });
             if (!res.ok) {
-                throw new Error(`Error al agregar producto: ${res.status} ${res.statusText}`);
+                throw new Error(`Error al agregar producto - ${res.status} ${res.statusText}`);
             }
             const data = await res.json();
             console.log("Producto agregado con éxito:");
             console.log(data);
         } catch (error) {
-            console.log(`Se ha producido un error al agregar producto: ${error}`);
+            console.error(`Se ha producido un error al agregar producto - ${error}`);
         }
     }
 
@@ -87,18 +87,18 @@ class FakeStoreApi {
                 method: "DELETE"
             });
             if (!res.ok) {
-                throw new Error(`Error al borrar producto con ID ${id}: ${res.status} ${res.statusText}`);
+                throw new Error(`Error al borrar producto con ID ${id} - ${res.status} ${res.statusText}`);
             }
             const data = await res.json();
             console.log(`Producto con ID ${id} borrado con éxito:`);
             console.log(data);
         } catch (error) {
-            console.log(`Se ha producido un error al borrar producto con ID ${id}: ${error}`);
+            console.error(`Se ha producido un error al borrar producto con ID ${id} - ${error}`);
         }
     }
 }
 
-const api = new FakeStoreApi()
+//const api = new FakeStoreApi()
 //api.obtenerProductos();
 //api.obtenerProductoPorId(15);
 //api.agregarProducto("T-Shirt-Rex", 300, "remeras");
