@@ -72,7 +72,7 @@ class FakeStoreApi {
                 throw new Error(`Error al agregar producto - ${res.status} ${res.statusText}`);
             }
             const data = await res.json();
-            console.log("Producto agregado con éxito:");
+            console.log(`Producto con el ID ${data.id} agregado con éxito:`);
             console.log(data);
         } catch (error) {
             console.error(`Se ha producido un error al agregar producto - ${error}`);
