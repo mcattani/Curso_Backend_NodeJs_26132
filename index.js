@@ -116,7 +116,7 @@ if (args.length === 0) {
 
 const metodo = args[0].toUpperCase(); // El primer argumento es el método a ejecutar, normalizamos a mayúscula
 const api = new FakeStoreApi(); // Creamos una instancia de la clase FakeStoreApi
-console.log(args);
+//console.log(args);
 
 // Utilizamos switch para determinar qué método ejecutar según el argumento proporcionado
 switch (metodo) {
@@ -138,6 +138,17 @@ switch (metodo) {
         } else if (args[1].startsWith("products/")) {
             const id = args[1].split("/")[1]; // Extraemos el ID del producto
             api.borrarProductoPorId(id);
+        }
+        break;
+    case "POST":
+        // POST solo puede ser === products seguido de los parámetros title, price y category
+        if (args.length !== 5 || args[1] !== "products") {
+            console.log(mensajeError);
+        }else{
+            const title = args[2];
+            const price = Number(args[3]);
+            const category = args[4];
+            api.agregarProducto(title, price, category);
         }
         break;
     default:
