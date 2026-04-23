@@ -98,10 +98,42 @@ class FakeStoreApi {
     }
 }
 
-//const api = new FakeStoreApi()
-//api.obtenerProductos();
-//api.obtenerProductoPorId(15);
-//api.agregarProducto("T-Shirt-Rex", 300, "remeras");
-api.borrarProductoPorId(20);
+// Mensaje de error
+const mensajeError = `Error. Por favor, use GET, POST o DELETE seguido de los parámetros necesarios. Ej.\n
+npm run start GET products\n
+npm run start GET products/{id}\n
+npm run start POST products T-Shirt-Rex 300 "remeras"\n
+npm run start DELETE products/{id}`;
 
+// Guardamos los argumentos de la línea de comandos, ignorando los dos primeros (ruta de Node.js y ruta del script)
+const args = process.argv.slice(2);
+
+// Verificamos que se haya proporcionado al menos un argumento (el método a ejecutar)
+if (args.length === 0){
+    console.log(mensajeError);
+    process.exit(1); 
+}
+
+const metodo = args[0].toUpperCase(); // El primer argumento es el método a ejecutar
+const api = new FakeStoreApi(); // Creamos una instancia de la clase FakeStoreApi
+
+// Utilizamos switch para determinar qué método ejecutar según el argumento proporcionado
+switch (metodo) {
+    case "GET":
+        // GET puede ser === products o === products/{id} si no se proporciona un segundo argumento mostramos el mensaje de error
+        if (args[1] === undefined){
+            console.log(mensajeError);
+        } else if (args[1] === "products"){
+            api.obtenerProductos();
+        } else if (args[1].startsWith("products/")){
+            const id = args[1].split("/")[1]; // Extraemos el ID del producto
+            api.obtenerProductoPorId(id);
+        } else{
+            console.log(mensajeError);
+        }
+        break;
+    default:
+        console.log(mensajeError);
+        break;
+}
 
