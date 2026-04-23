@@ -98,7 +98,7 @@ class FakeStoreApi {
     }
 }
 
-// Mensaje de error
+// Mensaje de error rehutilizable
 const mensajeError = `Error. Por favor, use GET, POST o DELETE seguido de los parámetros necesarios. Ej.\n
 npm run start GET products\n
 npm run start GET products/{id}\n
@@ -109,27 +109,35 @@ npm run start DELETE products/{id}`;
 const args = process.argv.slice(2);
 
 // Verificamos que se haya proporcionado al menos un argumento (el método a ejecutar)
-if (args.length === 0){
+if (args.length === 0) {
     console.log(mensajeError);
-    process.exit(1); 
+    process.exit(1); // Salimos del programa con un código de error
 }
 
-const metodo = args[0].toUpperCase(); // El primer argumento es el método a ejecutar
+const metodo = args[0].toUpperCase(); // El primer argumento es el método a ejecutar, normalizamos a mayúscula
 const api = new FakeStoreApi(); // Creamos una instancia de la clase FakeStoreApi
+console.log(args);
 
 // Utilizamos switch para determinar qué método ejecutar según el argumento proporcionado
 switch (metodo) {
     case "GET":
         // GET puede ser === products o === products/{id} si no se proporciona un segundo argumento mostramos el mensaje de error
-        if (args[1] === undefined){
+        if (args[1] === undefined) {
             console.log(mensajeError);
-        } else if (args[1] === "products"){
+        } else if (args[1] === "products") {
             api.obtenerProductos();
-        } else if (args[1].startsWith("products/")){
+        } else if (args[1].startsWith("products/")) {
             const id = args[1].split("/")[1]; // Extraemos el ID del producto
             api.obtenerProductoPorId(id);
-        } else{
+        } 
+        break;
+    case "DELETE":
+        // DELETE solo puede ser === products/{id} si no se proporciona un segundo argumento mostramos el mensaje de error
+        if (args[1] === undefined) {
             console.log(mensajeError);
+        } else if (args[1].startsWith("products/")) {
+            const id = args[1].split("/")[1]; // Extraemos el ID del producto
+            api.borrarProductoPorId(id);
         }
         break;
     default:
