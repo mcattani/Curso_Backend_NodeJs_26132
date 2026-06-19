@@ -1,3 +1,4 @@
+// auth.routes.js
 // Ruta para la autenticación
 
 import express from 'express';

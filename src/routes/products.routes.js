@@ -1,3 +1,6 @@
+// products.routes.js
+// Rutas para la ruta /api/products
+
 import express from 'express';
 
 const router = express.Router();

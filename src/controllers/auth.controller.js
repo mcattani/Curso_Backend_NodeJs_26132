@@ -1,4 +1,5 @@
-// Controller para la autenticación
+// auth.controller.js
+// Controller para la ruta /auth
 
 import { generateToken } from '../utils/token-generator.js';
 

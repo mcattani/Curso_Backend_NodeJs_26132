@@ -1,3 +1,4 @@
+// token-generator.js
 // Función para generar nuevos tokens
 
 import jwt from 'jsonwebtoken';

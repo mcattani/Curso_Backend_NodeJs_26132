@@ -1,3 +1,6 @@
+// data.firebase.js
+// Configuración de Firebase
+
 import 'dotenv/config';
 
 // Import the functions you need from the SDKs you need

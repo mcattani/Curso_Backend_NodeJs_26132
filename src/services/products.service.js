@@ -1,6 +1,5 @@
 // products.service.js
-/* La capa de servicios se encarga de la lógica de negocio y de interactuar con los modelos para obtener o modificar los datos. 
-En este caso, el servicio de productos se encarga de manejar la lógica relacionada con los productos, como obtener todos los productos, crear un nuevo producto, etc.*/
+// Servicio para la ruta /api/products
 
 import * as productsModel from '../models/products.models.js';
 

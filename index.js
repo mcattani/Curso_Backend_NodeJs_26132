@@ -1,20 +1,5 @@
-/*1.​ Instalar y configurar JWT:
-    X Agrega las dependencias jsonwebtoken y body-parser a tu proyecto.
-    X​ Crea las variables de entorno necesarias para almacenar tu clave secreta.
-    X Implementa la lógica para generar un token JWT cuando un usuario inicie
-sesión correctamente.
-2.​ Middleware de acceso:
-    X​ Crea una función middleware que intercepte las peticiones antes de que
-lleguen a los controladores.
-    X​ Extrae el token desde el header Authorization y verifica su validez utilizando
-    la lógica de JWT.
-    X​ Si el token es válido, permite el acceso; de lo contrario, devuelve un error de
-    autenticación.
-3.​ Implementar la Validación de Usuarios
-    X​ Aplica el middleware en las rutas que requieran autenticación (por ejemplo,
-    rutas para obtener o modificar datos en Firestore).
-    X​ Prueba el flujo enviando peticiones con y sin tokens válidos para asegurarte
-    de que el sistema funcione correctamente.*/
+// index.js
+// Punto de entrada del servidor
 
 // Importamos los módulos necesarios
 import express from 'express'

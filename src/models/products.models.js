@@ -1,7 +1,5 @@
 // products.models.js
-/* Un modelo define cómo se estructura la información y cómo se accede a ella. 
-En este caso, el modelo de productos se encarga de manejar la información 
-relacionada con los productos.*/
+// Modelos para la base de datos de productos
 
 import {db} from '../data/data.firebase.js';
 import {

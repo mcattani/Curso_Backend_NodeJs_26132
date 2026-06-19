@@ -1,3 +1,6 @@
+// authMiddleware.js
+// Middleware para verificar el token de autenticación
+
 import jwt from 'jsonwebtoken';
 import 'dotenv/config';
 

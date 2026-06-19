@@ -1,7 +1,5 @@
-/* El controlador se encarga de manejar la lógica de las rutas, 
-qué hacer cuando se recibe una solicitud en una ruta específica. 
-Aquí es donde se llaman a los servicios para obtener información de la base de datos o 
-realizar operaciones y se devuelve la respuesta al cliente.*/
+// products.controller.js
+// Controller para la ruta /api/products
 
 import {
     getAllProductsService,
