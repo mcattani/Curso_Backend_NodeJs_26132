@@ -5,6 +5,6 @@
 .env
 
 # Info extra del proyecto (no commitear)
-src/data/data.products.json
+data.products.json
 products_postman_collection.json
 reset_bd.js
