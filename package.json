@@ -1,22 +1,24 @@
 {
-  "name": "curso_backend_nodejs_26132",
+  "name": "clase14",
   "version": "1.0.0",
-  "description": "Repo del curso de Backend/NodeJs Com. 26132",
+  "description": "",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mcattani/Curso_Backend_NodeJs_26132.git"
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/mcattani/Curso_Backend_NodeJs_26132/issues"
-  },
-  "homepage": "https://github.com/mcattani/Curso_Backend_NodeJs_26132#readme"
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "firebase": "^12.14.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemon": "^3.1.14"
+  }
 }

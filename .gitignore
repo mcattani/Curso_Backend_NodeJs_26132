@@ -1,1 +1,10 @@
-script_prueba.sh
+# Dependencias
+/node_modules
+
+# Variables de entorno
+.env
+
+# Info extra del proyecto (no commitear)
+src/data/data.products.json
+products_postman_collection.json
+reset_bd.js
