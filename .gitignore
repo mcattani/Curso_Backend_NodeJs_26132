@@ -6,5 +6,6 @@
 
 # Info extra del proyecto (no commitear)
 data.products.json
-products_postman_collection.json
+products_postman_collection_local.json
+products_postman_collection_vercel.json
 reset_bd.js
