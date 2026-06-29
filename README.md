@@ -103,8 +103,8 @@ Pruebas con Postman
 
 ```json
 {
-  "email": "user@email.com",
-  "password": "Prueba123!"
+  "email": "admin@gmail.com",
+  "password": "123456"
 }
 ```
 
