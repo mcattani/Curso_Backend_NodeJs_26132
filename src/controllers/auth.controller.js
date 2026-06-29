@@ -6,8 +6,8 @@ import { generateToken } from '../utils/token-generator.js';
 // Hardcodeamos un usuario para probar
 const default_user = {
     id: 1,
-    email: "user@email.com",
-    password: 'Prueba123!',
+    email: "admin@gmail.com",
+    password: '123456',
 };
 
 export async function login(req, res){
